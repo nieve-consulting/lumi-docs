@@ -57,6 +57,7 @@ These queries are open to read-only keys. They return only published records (ca
 | Team members | `teamMembers`, `teamMember(id)`, `teamMemberBySlug(url_slug)`, `publicTeamMember(id)` |
 | Clients | `clients`, `client(id)`, `clientBySlug(url_slug)` |
 | Capabilities | `capabilities`, `capability(id)` |
+| References | `references` (`featured: true` for only featured ones), `reference(id)`, and `references` on a project |
 | Job openings | `jobOpenings` (most recently posted first), `jobOpening(id)`, `jobOpeningBySlug(url_slug)` |
 | Company information | `company` |
 | Business settings | `publicBusinessSettings`: name, website, contact details, assistant name, logo, colour, default language, starters and greeting. `null` until the installation is set up |
@@ -103,6 +104,28 @@ query {
 ```
 
 Like every public query, it only returns published projects, so an unpublished project is never returned as featured. `featured` is shared by every language. Admin keys set it with the `featured` field of `createProject` and `updateProject` in English; leaving it out keeps the current value.
+
+### References
+
+[References](/configuration/knowledge#references) are quotes from clients and people your business has worked with. `references` lists the published ones, newest first; `references(featured: true)` returns only those your team picked to showcase, and `featured: false` only the others. A project's `references` field returns the published references linked to it, so a project page can show its quotes:
+
+```graphql
+query ProjectPage($slug: String!, $language: String) {
+  projectBySlug(url_slug: $slug, language: $language) {
+    name
+    references {
+      name
+      position
+      company
+      text
+      linkedin_url
+      photo_url
+    }
+  }
+}
+```
+
+`photo_url` is a ready-to-use image URL, or `null` without a photo, and `linkedin_url` is `null` when the person has none. `position` and `text` follow the `language` argument like other content; the other fields are shared by every language. Admin keys manage references with `createReference`, `updateReference` (its `project_ids` replace the project links), `deleteReference`, `linkUploadToReferencePhoto` and `removeReferencePhoto`.
 
 ## Admin operations
 

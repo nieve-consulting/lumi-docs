@@ -14,8 +14,8 @@ The tools name records generically (`get_team_members`, `team_member`), so an in
 | Access | Tools | What they do |
 | --- | --- | --- |
 | Public, no sign-in | `get_projects`, `get_project`, `get_team_members`, `get_team_member`, `get_clients`, `get_client`, `get_capabilities`, `get_capability`, `get_job_openings`, `get_job_opening`, `get_company_info` | Read published records and the company information, in English or Spanish. Signed-in callers get the same public view from these tools |
-| Team read | `admin_get_projects`, `admin_get_project`, `admin_get_team_members`, `admin_get_team_member`, `admin_get_clients`, `admin_get_client`, `admin_get_capabilities`, `admin_get_capability`, `admin_get_job_openings`, `admin_get_job_opening`, `admin_get_work_experiences`, `prepare_project_from_url` | Read every record, published or not, with its translation status. `prepare_project_from_url` drafts a project from a public article and writes nothing |
-| Team write | `create_*`, `update_*` and `add_*` tools for projects, team members, clients, capabilities, job openings, contributions, capability ratings and work experience; `publish_record` and `unpublish_record` | Change records. Creating or updating a record never publishes it: `publish_record` does, for projects, clients, team members and job openings. `create_project` and `update_project` also set whether a project is [featured](/configuration/knowledge#featured-projects) |
+| Team read | `admin_get_projects`, `admin_get_project`, `admin_get_team_members`, `admin_get_team_member`, `admin_get_clients`, `admin_get_client`, `admin_get_capabilities`, `admin_get_capability`, `admin_get_job_openings`, `admin_get_job_opening`, `admin_get_work_experiences`, `admin_get_references`, `admin_get_reference`, `prepare_project_from_url` | Read every record, published or not, with its translation status. `prepare_project_from_url` drafts a project from a public article and writes nothing |
+| Team write | `create_*`, `update_*` and `add_*` tools for projects, team members, clients, capabilities, job openings, [references](/configuration/knowledge#references), contributions, capability ratings and work experience; `delete_reference`; `publish_record` and `unpublish_record` | Change records. Creating or updating a record never publishes it: `publish_record` does, for projects, clients, team members, job openings and references. `update_reference` sets whether a reference is featured and which projects show it. `delete_reference` deletes a reference; its photo stops being shown at once and is removed from media storage by the API's next weekly cleanup. `create_project` and `update_project` also set whether a project is [featured](/configuration/knowledge#featured-projects) |
 
 How the tools protect your records:
 
@@ -25,7 +25,7 @@ How the tools protect your records:
 - **Languages stay apart.** An update in Spanish never changes the English text.
 - **Writes are audited.** Each write is recorded with who made it, the client, the tool, the record and the outcome; the [dashboard](/using-lumi/admin-interface#dashboard) lists recent ones. Tokens and record content aren't logged.
 
-Deleting records, removing links between records, uploading images, booking meetings and editing the company information aren't available through MCP; use the admin interface. Each tool's exact input and output schema is served by the MCP `tools/list` request.
+Deleting records other than references, removing links between records, uploading images, booking meetings and editing the company information aren't available through MCP; use the admin interface. Each tool's exact input and output schema is served by the MCP `tools/list` request.
 
 ## Address
 
