@@ -53,7 +53,7 @@ These queries are open to read-only keys. They return only published records (ca
 
 | Purpose | Queries |
 | --- | --- |
-| Projects | `projects`, `project(id)`, `projectBySlug(url_slug)` |
+| Projects | `projects` (`featured: true` for only [featured](#featured-projects) ones), `project(id)`, `projectBySlug(url_slug)` |
 | Team members | `teamMembers`, `teamMember(id)`, `teamMemberBySlug(url_slug)`, `publicTeamMember(id)` |
 | Clients | `clients`, `client(id)`, `clientBySlug(url_slug)` |
 | Capabilities | `capabilities`, `capability(id)` |
@@ -85,6 +85,24 @@ query JobOpening($slug: String!, $language: String) {
   }
 }
 ```
+
+
+### Featured projects
+
+A project's `featured` field says whether your team picked it to showcase, such as on your website's home page (see [Featured projects](/configuration/knowledge#featured-projects)). `projects(featured: true)` returns only featured projects, and `projects(featured: false)` only the others; without the argument, `projects` returns every published project. Your website chooses how many to show and in what order, for example:
+
+```graphql
+query {
+  projects(featured: true, language: "es") {
+    name
+    url_slug
+    summary
+    start_date
+  }
+}
+```
+
+Like every public query, it only returns published projects, so an unpublished project is never returned as featured. `featured` is shared by every language. Admin keys set it with the `featured` field of `createProject` and `updateProject` in English; leaving it out keeps the current value.
 
 ## Admin operations
 
