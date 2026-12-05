@@ -59,6 +59,7 @@ It prints no secrets and no visitor details, so you can paste it into a support 
 | Disk                      | The host's free disk: the `postgres-data` volume grows with conversations and crawled pages, `storage-data` with uploaded images, and each service keeps up to 50 MB of logs          |
 | Certificates              | With a domain as `LUMI_SITE_ADDRESS`, the proxy renews them. Check its log if browsers warn                                                                                           |
 | Retention and cleanup     | The worker logs each retention run and checkpoint cleanup: `docker compose logs worker`                                                                                               |
+| Deleted images            | The api deletes images no record uses any more from media storage on Sundays at 04:00 UTC, and a minute after it starts, and logs each run: `docker compose logs api`                 |
 
 ## Logs
 
@@ -403,6 +404,7 @@ Commands print what went wrong and exit with a non-zero code. None of them leave
 | `import` fails while writing       | The database is rolled back. Images it uploaded stay in media storage                              | Fix the cause and run it again: it uploads the images again over the same keys                               |
 | `delete-conversations`             | The batches deleted before the failure stay deleted                                                | Run the same command again: it deletes what is left                                                          |
 | Retention or checkpoint cleanup    | The worker logs the error                                                                          | The next run continues. To run it now, use `delete-conversations` or `checkpoint-cleanup --apply`            |
+| Deleted images cleanup             | The api logs the error; the images it couldn't delete stay waiting                                 | The next weekly run tries them again                                                                         |
 | A website crawl                    | The website's **Status** shows **Failed**, **Stopped** or **Interrupted**                          | See [Keeping the index up to date](/configuration/knowledge#keeping-the-index-up-to-date)                                |
 | An enquiry delivery                | The conversation shows **Enquiry not delivered**                                                   | See [When delivery fails](/configuration/handoff#when-delivery-fails)                                                    |
 | An upgrade                         | The services don't come up, or the chat misbehaves                                                 | Read [Going back](#going-back)                                                                               |

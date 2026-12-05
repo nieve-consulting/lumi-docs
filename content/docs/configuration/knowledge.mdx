@@ -109,6 +109,17 @@ Featuring is for your own website and other systems that read projects from the 
 - **Only published projects are shown as featured.** Unpublishing a featured project hides it like any other; publishing it again brings it back as featured, without turning the switch on again.
 - **One value for every language.** Featured is edited with the English version of the project and applies to every translation; translating a project doesn't change it.
 
+## References
+
+Record quotes from clients and other people you have worked with in **Knowledge → References**, so your website can show social proof. Each reference has the person's photo, name, position and company, the quote itself, and optionally their LinkedIn profile. References are not a chat knowledge source: Lumi's assistant doesn't read or quote them, and the knowledge source settings don't affect them.
+
+- **Published means the person agreed.** A reference is unpublished until you turn on **Published**, so you can record a quote before the person approves it. Only published references reach the [GraphQL API](/developers/graphql-api#references)'s public queries.
+- **Featured references.** Turn on **Featured** for the hand-picked quotes your website should showcase, such as on its home page. A reference is not featured until you turn it on, and only published references are shown as featured. Your website decides how many to show and in what order.
+- **Show in projects.** Link a reference to the projects whose page should show it. A project's public read returns its published references, so your website can show each quote next to the work it is about. A reference with no projects appears on no project page. An unpublished project isn't read publicly, so its references aren't shown through it, but they stay listed on their own and on their other projects. Deleting a project only removes its links, never the references.
+- **Languages.** Position and quote are written in English first and can be translated like other records, falling back to English where a translation is missing. Name, company, LinkedIn profile, photo, Published, Featured and the project links are shared by every language and edited with the English version.
+
+The list shows each reference's photo, name, company, whether it is published and featured, and its projects. Deleting a reference removes it from the list, the API and every project it was linked to. Your team can also manage references with the [MCP server](/developers/mcp-server)'s team tools.
+
 ## Job openings
 
 Publish your open positions in **Knowledge → Job openings**. Each opening has a title, a summary, a description (Markdown), a location, a work mode (remote, hybrid or on-site), a posted date, a URL slug for your website, and optionally its own application link. Like the other records, it's written in English first and can be translated with **Translate with AI**, reviewed before use, and is marked outdated when English changes; an outdated translation is read in English.
