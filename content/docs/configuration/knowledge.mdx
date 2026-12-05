@@ -113,12 +113,53 @@ Featuring is for your own website and other systems that read projects from the 
 
 Record quotes from clients and other people you have worked with in **Knowledge → References**, so your website can show social proof. Each reference has the person's photo, name, position and company, the quote itself, and optionally their LinkedIn profile. References are not a chat knowledge source: Lumi's assistant doesn't read or quote them, and the knowledge source settings don't affect them.
 
-- **Published means the person agreed.** A reference is unpublished until you turn on **Published**, so you can record a quote before the person approves it. Only published references reach the [GraphQL API](/developers/graphql-api#references)'s public queries.
+- **Published means the person agreed.** A reference is unpublished until the person approves it through a [share link](#getting-the-persons-approval) or you turn on **Published**, so you can record a quote before they agree. Only published references reach the [GraphQL API](/developers/graphql-api#references)'s public queries.
 - **Featured references.** Turn on **Featured** for the hand-picked quotes your website should showcase, such as on its home page. A reference is not featured until you turn it on, and only published references are shown as featured. Your website decides how many to show and in what order.
 - **Show in projects.** Link a reference to the projects whose page should show it. A project's public read returns its published references, so your website can show each quote next to the work it is about. A reference with no projects appears on no project page. An unpublished project isn't read publicly, so its references aren't shown through it, but they stay listed on their own and on their other projects. Deleting a project only removes its links, never the references.
 - **Languages.** Position and quote are written in English first and can be translated like other records, falling back to English where a translation is missing. Name, company, LinkedIn profile, photo, Published, Featured and the project links are shared by every language and edited with the English version.
 
-The list shows each reference's photo, name, company, whether it is published and featured, and its projects. Deleting a reference removes it from the list, the API and every project it was linked to. Your team can also manage references with the [MCP server](/developers/mcp-server)'s team tools.
+The list shows each reference's photo, name, company, approval status, whether it is featured, and its projects. Deleting a reference removes it from the list, the API and every project it was linked to. Your team can also manage references with the [MCP server](/developers/mcp-server)'s team tools.
+
+### Getting the person's approval
+
+Instead of emailing the quote back and forth, send the person a share link where they can check how they will be quoted, correct it themselves and approve it. They don't need an account.
+
+<Steps>
+<Step>
+
+Open the reference in **Knowledge → References** and select **Create share link** in its **Approval** section.
+
+</Step>
+<Step>
+
+Copy the link and send it to the person yourself, by email, LinkedIn or however you are in touch. Lumi doesn't send it. The reference's form keeps showing the link, so you can copy it again until you revoke it.
+
+</Step>
+<Step>
+
+The person opens the link and sees a preview of the reference and a form with its current values. They can change their photo (upload, replace or remove it), name, position, company, quote and LinkedIn profile. **Save changes** keeps their edits without approving, so they can come back through the same link later.
+
+</Step>
+<Step>
+
+When they are happy, they select **Approve and publish** and confirm. Approving saves their edits, publishes the reference and records when they approved. The page then shows the approved reference read-only and accepts no more edits.
+
+</Step>
+</Steps>
+
+The reference's status shows where it stands, in the list and in its form:
+
+| Status | Meaning |
+| --- | --- |
+| Draft | Unpublished, with no share link waiting for the person |
+| Awaiting approval | Unpublished, with a share link the person hasn't approved yet |
+| Published | Published, whether the person approved it through a link or your team turned on **Published** |
+
+- **What the person can't change.** The share page is in English only and edits the English version. Featured, the projects that show the reference and its translations aren't shown on it; translate the reference in the admin afterwards. Editing the English position or quote through the link marks existing translations as outdated, as editing them in the admin does.
+- **Edits after approval.** The form shows when the person approved. If your team later changes their name, position, company, quote, LinkedIn profile or photo, the reference stays published and the form says it was edited since they approved.
+- **Changing an approved reference.** An approved link only shows the reference. To let the person change it again, create a new link. For a reference that is already published, changes the person saves through a new link show publicly straight away, before they approve.
+- **Revoking.** Links don't expire. **Revoke link** stops the current link working, and creating a new link stops the previous one. A revoked or unknown link shows a page saying it is no longer valid, with nothing from the reference.
+- **Privacy.** Links are long random addresses that can't be guessed, and anyone with one can edit the reference, so only send it to the person quoted. Search engines are asked not to index the share pages, and saves and photo uploads through them are rate-limited.
 
 ## Job openings
 
