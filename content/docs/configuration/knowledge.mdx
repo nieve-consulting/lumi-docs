@@ -100,6 +100,15 @@ In **Settings → Knowledge sources**, for each source:
 
 Until an admin saves these settings, a source is on when it has at least one published record (capabilities: one linked to a published team member or project), so an existing installation keeps the sources it uses and a new one starts with none, and every source uses its default label. Changes reach conversations and the MCP server within a minute.
 
+## Featured projects
+
+Mark the projects that best represent your work as featured, with the **Featured** switch in a project's form in **Knowledge → Projects**. The project list shows which ones are featured. A project is not featured until you turn it on, and the team can also feature and unfeature projects with the [MCP server](/developers/mcp-server)'s `update_project` tool.
+
+Featuring is for your own website and other systems that read projects from the [GraphQL API](/developers/graphql-api#featured-projects): a home page that showcases a few projects can ask for the featured ones instead of the most recent. Your website decides how many to show and in what order. Featuring changes nothing in the chat: Lumi's assistant lists and describes projects the same way whether they are featured or not.
+
+- **Only published projects are shown as featured.** Unpublishing a featured project hides it like any other; publishing it again brings it back as featured, without turning the switch on again.
+- **One value for every language.** Featured is edited with the English version of the project and applies to every translation; translating a project doesn't change it.
+
 ## Job openings
 
 Publish your open positions in **Knowledge → Job openings**. Each opening has a title, a summary, a description (Markdown), a location, a work mode (remote, hybrid or on-site), a posted date, a URL slug for your website, and optionally its own application link. Like the other records, it's written in English first and can be translated with **Translate with AI**, reviewed before use, and is marked outdated when English changes; an outdated translation is read in English.
